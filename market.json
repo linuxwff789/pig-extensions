@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "PiG Extensions",
+  "plugins": [
+    {
+      "id": "rtk",
+      "name": "rtk",
+      "version": "0.2.0",
+      "description": "把 bash 工具调用重写为 rtk 压缩输出，并在首次使用时自动安装 rtk 本体",
+      "descriptionEn": "Rewrite bash tool calls into rtk compressed output and install the rtk binary on first use",
+      "source": "git:https://github.com/linuxwff789/pig-extensions.git#subdirectory=extensions/rtk",
+      "installPath": "extensions/rtk",
+      "author": "linuxwff789",
+      "homepage": "https://github.com/linuxwff789/pig-extensions",
+      "license": "MIT",
+      "tags": ["tokens", "bash"],
+      "minPigVersion": "0.9.5"
+    },
+    {
+      "id": "infinite-gen-n",
+      "name": "infinite-gen-n",
+      "version": "3.1.4",
+      "description": "提示词包、输入规范化、漂移守卫与投递工具，附带 genn-* skills",
+      "descriptionEn": "Prompt bundles, input normalization, drift guard and delivery tools, with the genn-* skills",
+      "source": "git:https://github.com/linuxwff789/pig-extensions.git#subdirectory=packages/pig-infinite-gen-n-go",
+      "installPath": "packages/pig-infinite-gen-n-go",
+      "author": "Minglink / linuxwff789",
+      "homepage": "https://github.com/linuxwff789/pig-extensions",
+      "license": "SEE LICENSE IN LICENSE",
+      "tags": ["prompt", "delivery", "skills"],
+      "minPigVersion": "0.9.5"
+    }
+  ]
+}
