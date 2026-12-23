@@ -13,13 +13,18 @@
 仅仅为了跑一个 30 行的钩子。这套配置里其他部分本来就是 Go，所以这次移植把 Node 彻底
 从图景中移除。
 
-## 要求
+## 要求与自动安装
 
-- `PATH` 中有 `rtk >= 0.23.0`（`rtk rewrite` 出现在 0.23.0）。
-  在 Termux 上，入口是一个很小的 `sh` 包装脚本，它通过
-  `$PREFIX/glibc/lib/ld-linux-aarch64.so.1` 启动链接 glibc 的 Rust 二进制，
-  因为上游只发布 `*-unknown-linux-gnu`。
-- 不需要 Node.js。
+- 已安装的 `rtk >= 0.23.0` 会直接复用（`rtk rewrite` 出现在 0.23.0）。
+- 如果没有可用的 `rtk`，插件初始化时会自动从
+  [rtk-ai/rtk](https://github.com/rtk-ai/rtk) 下载对应架构的 release（默认 v1.4.0，
+  可用环境变量 `RTK_VERSION` 覆盖），校验 `checksums.txt` 后安装：
+  - 二进制：`~/opt/rtk/rtk`
+  - 包装脚本：`~/bin/rtk`（arm64 依次通过
+    `$PREFIX/glibc/lib/ld-linux-aarch64.so.1` 启动 glibc 版 Rust 二进制）
+  - 链接：`$PREFIX/bin/rtk -> ~/bin/rtk`，保证 App 启动的 pig 也能从 `PATH` 找到
+- Termux 上需要先有 glibc：`pkg install glibc`。不需要 Node.js。
+- `/rtk install` 可手动重新下载安装/更新 `rtk` 本体，`/rtk` 查看当前状态。
 
 ## 行为
 
@@ -42,7 +47,7 @@
 ## 安装
 
 ```bash
-pig install ~/dev/pig-extensions/extensions/rtk      # adds it to settings.packages
+pig install ~/dev/pig-extensions/extensions/rtk      # adds it to settings.packages and installs rtk
 ```
 
 或者手工把路径加到 `~/.pig/agent/settings.json` 的 `packages` 中：

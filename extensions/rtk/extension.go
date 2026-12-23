@@ -97,6 +97,12 @@ func rewriteCommand(ctx sdk.Context, command string) string {
 func Extension() *sdk.Extension {
 	e := sdk.New("rtk")
 
+	// Initialization runs when the extension is loaded (including during
+	// `pig install`): on a fresh Termux this downloads and installs the rtk
+	// binary, wrapper and $PREFIX/bin link. Failure is reported in the status
+	// line at session start instead of breaking the extension.
+	_, _ = ensureInstalled(false)
+
 	reportUnavailable := func(ctx sdk.Context, reason string) {
 		if reason != "" {
 			ctx.SetStatus(statusKey, "RTK disabled: "+reason)
@@ -104,10 +110,43 @@ func Extension() *sdk.Extension {
 	}
 
 	e.OnSessionStart(func(ctx sdk.Context, _ map[string]any) (any, error) {
+		if _, err := ensureInstalled(false); err != nil {
+			reportUnavailable(ctx, "rtk install failed: "+err.Error())
+			return nil, nil
+		}
 		if reason := ensureProbe(ctx); reason != "" {
 			reportUnavailable(ctx, reason)
 		}
 		return nil, nil
+	})
+
+	e.RegisterCommand("rtk", sdk.CommandOptions{
+		Description: "安装/更新 rtk 本体并显示状态",
+		Handler: func(ctx sdk.Context, args string) error {
+			arg := strings.TrimSpace(args)
+			if arg == "install" || arg == "update" || arg == "reinstall" {
+				version, err := ensureInstalled(true)
+				if err != nil {
+					ctx.Notify("rtk 安装失败: "+err.Error(), "error")
+					return nil
+				}
+				state.mu.Lock()
+				state.p = probe{}
+				state.mu.Unlock()
+				ctx.Notify("rtk "+version+" 已安装", "info")
+				return nil
+			}
+			if _, err := ensureInstalled(false); err != nil {
+				ctx.Notify("rtk 不可用: "+err.Error()+"（运行 /rtk install 重试）", "warning")
+				return nil
+			}
+			if reason := ensureProbe(ctx); reason != "" {
+				ctx.Notify("rtk 不可用: "+reason, "warning")
+				return nil
+			}
+			ctx.Notify("rtk 可用", "info")
+			return nil
+		},
 	})
 
 	e.OnEvent(sdk.EventToolCall, func(ctx sdk.Context, data map[string]any) (any, error) {

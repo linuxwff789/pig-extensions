@@ -45,7 +45,7 @@ session transcript records the command the model proposed.
 ## Install
 
 ```bash
-pig install ~/dev/pig-extensions/extensions/rtk      # adds it to settings.packages
+pig install ~/dev/pig-extensions/extensions/rtk      # adds it to settings.packages and installs rtk
 ```
 
 or add the path to `packages` in `~/.pig/agent/settings.json` by hand:
