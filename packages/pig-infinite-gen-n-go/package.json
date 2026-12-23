@@ -1,0 +1,11 @@
+{
+  "name": "pig-infinite-gen-n-go",
+  "version": "3.1.4",
+  "description": "Go port of the PiG extension pig-infinite-gen-n (upstream Minglink/dsh-infinite-gen-n v3.1.4): prompt bundles, input normalization, drift guard, refusal retry, re-anchor, nv_spoof / nv_knowledge / nv_specialists / nv_verify / nv_profile tools, skills and /genn.",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["pig", "pig-extension", "go", "prompt", "delivery-engine", "infinite-gen-n"],
+  "pi": {
+    "extensions": ["extensions/infinite-gen-n"],
+    "skills": ["skills/*"]
+  }
+}

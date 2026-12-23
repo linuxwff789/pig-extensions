@@ -8,6 +8,10 @@ of being embedded in `pig-android`'s relay binary.
 - [rtk](extensions/rtk/README.md) — rewrites `bash` tool calls into compressed
   `rtk` equivalents (`rtk >= 0.23.0` required in `PATH`).
 
+- [pig-infinite-gen-n-go](packages/pig-infinite-gen-n-go/README.md) — prompt
+  bundles, input normalization, drift guard and delivery tools (upstream
+  `Minglink/dsh-infinite-gen-n` Go port), including the `genn-*` skills.
+
 ## Install
 
 ```bash
