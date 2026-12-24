@@ -13,7 +13,10 @@
       "author": "linuxwff789",
       "homepage": "https://github.com/linuxwff789/pig-extensions",
       "license": "MIT",
-      "tags": ["tokens", "bash"],
+      "tags": [
+        "tokens",
+        "bash"
+      ],
       "minPigVersion": "0.9.5"
     },
     {
@@ -27,7 +30,31 @@
       "author": "Minglink / linuxwff789",
       "homepage": "https://github.com/linuxwff789/pig-extensions",
       "license": "SEE LICENSE IN LICENSE",
-      "tags": ["prompt", "delivery", "skills"],
+      "tags": [
+        "prompt",
+        "delivery",
+        "skills"
+      ],
+      "minPigVersion": "0.9.5"
+    },
+    {
+      "id": "fetch",
+      "name": "fetch",
+      "version": "1.0.0",
+      "description": "网页抓取/搜索/证据核对工具，自动路由 curl→obscura→DeepSeek，内嵌并自动安装 Android arm64 obscura",
+      "descriptionEn": "Web fetch/search/source-check tools with curl→obscura→DeepSeek routing and a bundled Android arm64 obscura installer",
+      "source": "git:https://github.com/linuxwff789/pig-extensions.git#subdirectory=extensions%2Ffetch",
+      "installPath": "extensions/fetch",
+      "author": "linuxwff789",
+      "homepage": "https://github.com/linuxwff789/pig-extensions",
+      "license": "MIT AND Apache-2.0",
+      "tags": [
+        "web",
+        "fetch",
+        "search",
+        "obscura",
+        "tools"
+      ],
       "minPigVersion": "0.9.5"
     }
   ]

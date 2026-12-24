@@ -4,6 +4,8 @@
 
 ## 扩展
 
+- [fetch](extensions/fetch/README.zh-CN.md) — 网页抓取/搜索/证据核对工具，内嵌并自动安装 Android arm64 obscura。
+
 - [rtk](extensions/rtk/README.zh-CN.md) — 把 `bash` 工具调用重写成 `rtk`
   压缩输出形式（`PATH` 需要 `rtk >= 0.23.0`）。
 

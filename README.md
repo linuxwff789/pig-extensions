@@ -5,6 +5,8 @@ of being embedded in `pig-android`'s relay binary.
 
 ## Extensions
 
+- [fetch](extensions/fetch/README.md) — web fetch/search/source-check tools with bundled obscura auto-install (Android arm64).
+
 - [rtk](extensions/rtk/README.md) — rewrites `bash` tool calls into compressed
   `rtk` equivalents (`rtk >= 0.23.0` required in `PATH`).
 
