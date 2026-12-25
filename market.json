@@ -60,7 +60,7 @@
     {
       "id": "context-mode-go",
       "name": "context-mode-go",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "把大段工具输出写入本地 SQLite FTS5 索引、只返回命中片段；官方 context-mode 的 Go 移植，提供 9 个 ctx_* 工具",
       "descriptionEn": "Index large tool output into local SQLite FTS5 and return only matching chunks; Go port of context-mode with 9 ctx_* tools",
       "source": "git:https://github.com/linuxwff789/context-mode-go.git",
